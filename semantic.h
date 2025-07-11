@@ -65,6 +65,10 @@ extern Declarator * new_declarator _((
 extern void free_declarator _((
 	Declarator *d
 	));
+extern int comment_last_decl _((
+	DeclaratorList *list,
+	char *comment
+	));
 extern void new_decl_list _((
 	DeclaratorList *decl_list,
 	Declarator *declarator
@@ -119,3 +123,4 @@ void declarator_error _((Declarator *decl));
 
 boolean has_parameters _((const Declarator *d));
 boolean is_function_declarator _((const Declarator *d));
+boolean is_numbered _((const char *text));

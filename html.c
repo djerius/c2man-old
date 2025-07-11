@@ -4,6 +4,7 @@
 #include "c2man.h"
 #include "manpage.h"
 #include "output.h"
+#include "semantic.h"
 #include <ctype.h>
 
 static int html_in_code = 0;

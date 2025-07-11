@@ -4,6 +4,7 @@
 #include "c2man.h"
 #include "manpage.h"
 #include "output.h"
+#include "semantic.h"
 #include <ctype.h>
 
 static char *heading_not_in_contents[] =
