@@ -24,11 +24,7 @@
 
 #include <sys/stat.h>
 #include <signal.h>
-
-/* getopt declarations */
-extern int getopt();
-extern char *optarg;
-extern int optind;
+#include <unistd.h>
 
 /* lex declarations */
 extern FILE *yyin;	/* lex input stream */
