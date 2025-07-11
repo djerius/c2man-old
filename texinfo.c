@@ -205,7 +205,7 @@ const char *filename;
 
 void texinfo_file_end() { put_string("@bye\n"); }
 
-static first_name = 1;
+static int first_name = 1;
 void texinfo_name(name)
 const char *name;
 {
