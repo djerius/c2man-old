@@ -360,7 +360,7 @@ usage ()
 /* name of the temporary file; kept here so we can blast it if hit with ctrl-C
  */
 static char temp_name[20];
-Signal_t (*old_interrupt_handler)();
+Signal_t (*old_interrupt_handler)_((int));
 
 /* ctrl-C signal handler for use when we have a temporary file */
 static Signal_t interrupt_handler(sig)
