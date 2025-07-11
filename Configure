@@ -2078,7 +2078,7 @@ int main() {
 	printf("%s\n", "1");
 #endif
 #endif
-	exit(0);
+	return 0;
 }
 EOM
 if $cc -o gccvers gccvers.c >/dev/null 2>&1; then
@@ -2560,7 +2560,7 @@ and I got the following output:
 EOM
 $cat > try.c <<'EOF'
 #include <stdio.h>
-main() { exit(0); }
+int main() { return 0; }
 EOF
 dflt=y
 if sh -c "$cc $optimize $ccflags try.c -o try $ldflags" >>try.msg 2>&1; then
@@ -2746,8 +2746,8 @@ esac'
 echo " "
 echo "Checking for GNU C Library..." >&4
 cat >gnulibc.c <<EOM
-int
-main()
+extern void __libc_main(void);
+int main()
 {
 	return __libc_main();
 }
@@ -3113,7 +3113,8 @@ yes)
 		else tval=false;
 		fi;;
 	*)
-		echo "main() { extern short $1$tdc; printf(\"%hd\", $1$tc); }" > t.c;
+		echo "#include <stdio.h>" > t.c;
+		echo "int main() { extern short $1$tdc; printf(\"%hd\", $1$tc); }" >> t.c;
 		if $cc $ccflags $ldflags -o t t.c $libs >/dev/null 2>&1;
 		then tval=true;
 		else tval=false;
@@ -3234,8 +3235,8 @@ case "$d_access" in
 #ifdef I_UNISTD
 #include <unistd.h>
 #endif
-main() {
-	exit(R_OK);
+int main() {
+	return R_OK;
 }
 EOCP
 	: check sys/file.h first, no particular reason here
@@ -3285,7 +3286,7 @@ echo " "
 echo 'Checking to see if your C compiler knows about "const"...' >&4
 $cat >const.c <<'EOCP'
 typedef struct spug { int drokk; } spug;
-main()
+int main()
 {
 	const char *foo;
 	const spug y;
@@ -3552,12 +3553,12 @@ $cat >open3.c <<'EOCP'
 #ifdef I_SYS_FILE
 #include <sys/file.h>
 #endif
-main() {
+int main() {
 	if(O_RDONLY);
 #ifdef O_TRUNC
-	exit(0);
+	return 0;
 #else
-	exit(1);
+	return 1;
 #endif
 }
 EOCP
@@ -3608,7 +3609,7 @@ eval $inlibc
 echo " "
 echo 'Checking to see if your C compiler knows about "volatile"...' >&4
 $cat >try.c <<'EOCP'
-main()
+int main()
 {
 	typedef struct _goo_struct goo_struct;
 	goo_struct * volatile goo = ((goo_struct *)0);
@@ -3656,7 +3657,7 @@ case "$voidflags" in
 #if TRY & 1
 void sub() {
 #else
-sub() {
+int sub() {
 #endif
 	extern void moo();	/* function returning void */
 	void (*goo)();		/* ptr to func returning void */
@@ -3669,12 +3670,12 @@ sub() {
 
 #if TRY & 4
 	if(goo == moo) {
-		exit(0);
+		sub();
 	}
 #endif
-	exit(0);
+	sub();
 }
-main() { sub(); }
+int main() { sub(); }
 EOCP
 	if $cc $ccflags -c -DTRY=$defvoidused try.c >.out 2>&1 ; then
 		voidflags=$defvoidused
@@ -4050,8 +4051,8 @@ $rm -f dep.c dep.h dep$_o dep.out
 echo " "
 echo "Checking out function prototypes..." >&4
 $cat >prototype.c <<'EOCP'
-main(int argc, char *argv[]) {
-	exit(0);}
+int main(int argc, char *argv[]) {
+	return 0;}
 EOCP
 if $cc $ccflags -c prototype.c >prototype.out 2>&1 ; then
 	echo "Your C compiler appears to support function prototypes."
@@ -4398,7 +4399,7 @@ $cat >try.c <<'EOCP'
 #ifdef I_SYSSELECT
 #include <sys/select.h>
 #endif
-main()
+int main()
 {
 	struct tm foo;
 #ifdef S_TIMEVAL
@@ -4408,12 +4409,12 @@ main()
 	struct timezone tzp;
 #endif
 	if (foo.tm_sec == foo.tm_sec)
-		exit(0);
+		return 0;
 #ifdef S_TIMEVAL
 	if (bar.tv_sec == bar.tv_sec)
-		exit(0);
+		return 0;
 #endif
-	exit(1);
+	return 1;
 }
 EOCP
 flags=''
