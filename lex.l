@@ -191,8 +191,24 @@ QUOTED		({STRING}|\'(\\\'|[^'\n])*\'|\\.)
 <INITIAL>near		return T_NEAR;
 <INITIAL>pascal		return T_PASCAL;
 <INITIAL>__extension__	;
+<INITIAL>__asm__	{
+			    embedded = 0;
+			    BEGIN EMBEDDED;
+			}
+<INITIAL>__asm	{
+			    embedded = 0;
+			    BEGIN EMBEDDED;
+			}
+<INITIAL>asm	{
+			    embedded = 0;
+			    BEGIN EMBEDDED;
+			}
+<INITIAL>restrict	return T_RESTRICT;
+<INITIAL>__restrict__	return T_RESTRICT;
+<INITIAL>__restrict	return T_RESTRICT;
 
 <INITIAL>__attribute__	{
+			    embedded = 0;
 			    BEGIN EMBEDDED;
 			}
 <EMBEDDED>"("		++embedded;
